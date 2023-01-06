@@ -25,7 +25,7 @@ workflows:
           fail-if-semver-not-indicated: false
           orb-name: masutaka/pushover
           publish-version-tag: true
-          ssh-fingerprints: dd:d3:c1:29:32:44:c7:5e:71:49:ff:df:1e:e0:f1:0d # User Key on https://app.circleci.com/settings/project/github/masutaka/pushover-orb/ssh
+          ssh-fingerprints: f1:8c:4f:b5:90:88:84:4e:36:2c:17:e2:06:6e:0f:95 # User Key on https://app.circleci.com/settings/project/github/masutaka/pushover-orb/ssh
           requires:
             - orb-tools/publish-dev
           filters:
