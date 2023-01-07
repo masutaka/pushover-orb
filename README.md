@@ -1,8 +1,8 @@
 # pushover-orb
 
-[![Build Status](https://img.shields.io/circleci/project/github/masutaka/pushover-orb/master.svg?logo=circieci&style=flat-square)][circleci]
+[![Build Status](https://img.shields.io/circleci/project/github/masutaka/pushover-orb/master.svg?logo=circieci&style=flat)][circleci]
 [![Pushover Orb Version](https://badges.circleci.com/orbs/masutaka/pushover.svg)][pushover orb]
-[![License](https://img.shields.io/github/license/masutaka/pushover-orb.svg?style=flat-square)][license]
+[![License](https://img.shields.io/github/license/masutaka/pushover-orb.svg?style=flat)][license]
 
 [circleci]: https://circleci.com/gh/masutaka/pushover-orb
 [pushover orb]: https://circleci.com/developer/orbs/orb/masutaka/pushover
