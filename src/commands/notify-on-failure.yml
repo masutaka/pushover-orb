@@ -66,7 +66,7 @@ steps:
             echo "The job completed successfully"
           # If Failed
           else
-            curl -s \
+            curl -sS --fail \
               --form-string "token=${<<parameters.api-key>>}" \
               --form-string "user=${<<parameters.user-key>>}" \
               --form-string "title=<<parameters.title>>" \
