@@ -1,33 +1,38 @@
 version: 2.1
 
 orbs:
-  orb-tools: circleci/orb-tools@10.0
+  orb-tools: circleci/orb-tools@12.5
 
+# Pushing a tag like `v1.2.3` publishes that version to the orb registry.
 workflows:
   ordinary:
     jobs:
-      - orb-tools/lint
-      - orb-tools/pack
-      - orb-tools/publish-dev:
-          orb-name: masutaka/pushover
+      - orb-tools/lint:
+          filters: &all-tags
+            tags:
+              only: /.*/
+      - orb-tools/pack:
+          filters: *all-tags
+      - orb-tools/publish:
+          name: publish-dev
+          orb_name: masutaka/pushover
+          vcs_type: << pipeline.project.type >>
+          pub_type: dev
+          enable_pr_comment: false
           requires:
             - orb-tools/lint
             - orb-tools/pack
-      # If the commit message contains the below, it will publish the new version and git-push new tag.
-      #  [semver:major]
-      #  [semver:minor]
-      #  [semver:patch]
-      # If the commit message contains the below or not, it will not publish the new version and not git-push new tag.
-      #  [semver:skip]
-      - orb-tools/dev-promote-prod-from-commit-subject:
-          name: dev-promote-semver
-          add-pr-comment: false
-          fail-if-semver-not-indicated: false
-          orb-name: masutaka/pushover
-          publish-version-tag: true
-          ssh-fingerprints: f1:8c:4f:b5:90:88:84:4e:36:2c:17:e2:06:6e:0f:95 # User Key on https://app.circleci.com/settings/project/github/masutaka/pushover-orb/ssh
+      - orb-tools/publish:
+          name: publish-production
+          orb_name: masutaka/pushover
+          vcs_type: << pipeline.project.type >>
+          pub_type: production
+          enable_pr_comment: false
           requires:
-            - orb-tools/publish-dev
+            - orb-tools/lint
+            - orb-tools/pack
           filters:
             branches:
-              only: master
+              ignore: /.*/
+            tags:
+              only: /^v[0-9]+\.[0-9]+\.[0-9]+$/
