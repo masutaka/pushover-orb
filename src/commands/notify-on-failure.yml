@@ -32,7 +32,7 @@ parameters:
   only_for_branches:
     description: If set, a space-separated list of branches for which to send notifications.
     type: string
-    default: master
+    default: master main
 
 steps:
   - run:
@@ -66,7 +66,7 @@ steps:
             echo "The job completed successfully"
           # If Failed
           else
-            curl -s \
+            curl -sS --fail \
               --form-string "token=${<<parameters.api-key>>}" \
               --form-string "user=${<<parameters.user-key>>}" \
               --form-string "title=<<parameters.title>>" \
